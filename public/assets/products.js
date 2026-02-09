@@ -232,6 +232,7 @@
             const body = await response.json();
             renderProducts(body);
             renderSummary(body.summary);
+            renderPagination(body.pagination);
         } catch (error) {
             toast(error.message || 'Ошибка при получении данных', true);
         }
@@ -258,6 +259,46 @@
 
         const value = summary.availableValue ?? 0;
         elements.summary.textContent = `Сумма доступных товаров: ${Number(value).toFixed(2)}`;
+    };
+
+    const renderPagination = (pagination = {}) => {
+        const container = elements.pagination;
+        if (!container) return;
+
+        const page = Number(pagination.page) || 1;
+        const limit = Number(pagination.limit) || 10;
+        const total = Number(pagination.total) || 0;
+        const totalPages = Math.max(1, Math.ceil(total / limit));
+
+        container.innerHTML = '';
+
+        if (totalPages <= 1) return;
+
+        const goToPage = (p) => {
+            state.page = p;
+            fetchProducts();
+        };
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'pagination-btn';
+        prevBtn.textContent = '← Назад';
+        prevBtn.disabled = page <= 1;
+        prevBtn.addEventListener('click', () => goToPage(page - 1));
+        container.appendChild(prevBtn);
+
+        const span = document.createElement('span');
+        span.className = 'pagination-info';
+        span.textContent = `Стр. ${page} из ${totalPages} (всего ${total})`;
+        container.appendChild(span);
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'pagination-btn';
+        nextBtn.textContent = 'Вперёд →';
+        nextBtn.disabled = page >= totalPages;
+        nextBtn.addEventListener('click', () => goToPage(page + 1));
+        container.appendChild(nextBtn);
     };
 
     const submitProduct = async (event) => {

@@ -147,6 +147,29 @@
             color: #6b7280;
         }
 
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pagination-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-info {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
         .row-actions {
             display: flex;
             gap: 0.5rem;
@@ -340,6 +363,7 @@
             </tr>
             </tbody>
         </table>
+        <div id="pagination" class="pagination"></div>
     </section>
 
     <section class="panel">
