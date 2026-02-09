@@ -1,0 +1,14 @@
+{
+  "name": "oblik/product-microservice",
+  "description": "REST API and UI for basic product management built with Phalcon",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-phalcon": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\\\": "app/"
+    }
+  }
+}
